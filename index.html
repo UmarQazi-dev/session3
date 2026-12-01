@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Sign up</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <main class="card">
+    <!-- Auth forms -->
+    <section id="auth-view">
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Log in</button>
+        <button id="tab-signup" class="tab" type="button">Sign up</button>
+      </div>
+
+      <form id="login-form" class="form">
+        <h1>Welcome back</h1>
+        <label>Email<input id="login-email" type="email" required autocomplete="email" /></label>
+        <label>Password<input id="login-password" type="password" required autocomplete="current-password" /></label>
+        <button type="submit" class="primary">Log in</button>
+        <button type="button" id="forgot" class="link">Forgot password?</button>
+      </form>
+
+      <form id="signup-form" class="form hidden">
+        <h1>Create account</h1>
+        <label>Name<input id="signup-name" type="text" required autocomplete="name" /></label>
+        <label>Email<input id="signup-email" type="email" required autocomplete="email" /></label>
+        <label>Password<input id="signup-password" type="password" required minlength="6" autocomplete="new-password" /></label>
+        <label>Confirm password<input id="signup-confirm" type="password" required minlength="6" autocomplete="new-password" /></label>
+        <button type="submit" class="primary">Sign up</button>
+      </form>
+
+      <div class="divider"><span>or</span></div>
+      <button id="google-btn" class="google" type="button">Continue with Google</button>
+    </section>
+
+    <!-- Logged-in view -->
+    <section id="user-view" class="hidden">
+      <h1>You're logged in 🎉</h1>
+      <p id="user-info"></p>
+      <button id="logout-btn" class="primary">Log out</button>
+    </section>
+
+    <p id="message" class="message"></p>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Properties</title>
+  <link rel="stylesheet" href="/src/portal.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1 id="r-name">Loading…</h1>
+      <p id="r-bio"></p>
+      <div id="r-contact" class="row"></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="row between">
+      <h2>Properties <span id="count" class="muted"></span></h2>
+      <select id="filter">
+        <option value="">All</option><option>For Sale</option><option>For Rent</option>
+      </select>
+    </div>
+    <div id="listings" class="cards"></div>
+    <p id="empty" class="muted hidden">No properties listed yet.</p>
+  </main>
+
+  <dialog id="detail"><div id="detail-body"></div></dialog>
+  <script type="module" src="/src/realtor.js"></script>
+</body>
+</html>

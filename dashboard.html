@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Realtor Dashboard</title>
+  <link rel="stylesheet" href="/src/portal.css" />
+</head>
+<body>
+  <header class="topbar">
+    <strong>🏠 Realtor Dashboard</strong>
+    <div class="row">
+      <span id="who" class="muted"></span>
+      <button id="logout" class="btn ghost">Log out</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="loading" class="muted">Loading…</p>
+
+    <!-- First-time profile setup / profile edit -->
+    <section id="profile-card" class="panel hidden">
+      <h2 id="profile-title">Set up your portal</h2>
+      <form id="profile-form" class="grid2">
+        <label>Your name / agency<input id="p-name" required maxlength="60" /></label>
+        <label>Portal link name
+          <div class="slug-input"><span id="slug-prefix"></span><input id="p-slug" required maxlength="40" pattern="[a-z0-9-]+" /></div>
+          <small class="muted">Lowercase letters, numbers and dashes only.</small>
+        </label>
+        <label>Phone / WhatsApp<input id="p-phone" maxlength="30" /></label>
+        <label>Public email<input id="p-email" type="email" maxlength="80" /></label>
+        <label class="full">Short bio<textarea id="p-bio" rows="2" maxlength="300"></textarea></label>
+        <div class="full row">
+          <button class="btn" type="submit">Save profile</button>
+          <button id="profile-cancel" class="btn ghost hidden" type="button">Cancel</button>
+          <span id="profile-msg" class="msg"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Main dashboard -->
+    <section id="main" class="hidden">
+      <div class="panel link-box">
+        <div>
+          <div class="muted">Your public portal link</div>
+          <a id="my-link" target="_blank"></a>
+        </div>
+        <div class="row">
+          <button id="copy-link" class="btn ghost">Copy link</button>
+          <button id="edit-profile" class="btn ghost">Edit profile</button>
+        </div>
+      </div>
+
+      <div class="row between">
+        <h2>My listings <span id="count" class="muted"></span></h2>
+        <button id="new-listing" class="btn">+ Add property</button>
+      </div>
+
+      <!-- Add / edit listing -->
+      <section id="listing-card" class="panel hidden">
+        <h3 id="listing-title">Add property</h3>
+        <form id="listing-form" class="grid2">
+          <label class="full">Title<input id="l-title" required maxlength="100" placeholder="3 bed house in DHA Phase 6" /></label>
+          <label>Price<input id="l-price" type="number" min="0" required /></label>
+          <label>Currency
+            <select id="l-currency"><option>PKR</option><option>USD</option><option>AED</option><option>GBP</option><option>EUR</option></select>
+          </label>
+          <label>Type
+            <select id="l-type"><option>For Sale</option><option>For Rent</option></select>
+          </label>
+          <label>Location<input id="l-location" maxlength="100" placeholder="City, area" /></label>
+          <label>Bedrooms<input id="l-beds" type="number" min="0" /></label>
+          <label>Bathrooms<input id="l-baths" type="number" min="0" /></label>
+          <label>Area<input id="l-area" maxlength="30" placeholder="10 Marla / 2000 sqft" /></label>
+          <label>Status
+            <select id="l-status"><option>Available</option><option>Under offer</option><option>Sold</option><option>Rented</option></select>
+          </label>
+          <label class="full">Description<textarea id="l-desc" rows="3" maxlength="2000"></textarea></label>
+          <label class="full">Photos (up to 4)
+            <input id="l-images" type="file" accept="image/*" multiple />
+          </label>
+          <div id="thumbs" class="thumbs full"></div>
+          <div class="full row">
+            <button id="l-save" class="btn" type="submit">Save property</button>
+            <button id="l-cancel" class="btn ghost" type="button">Cancel</button>
+            <span id="listing-msg" class="msg"></span>
+          </div>
+        </form>
+      </section>
+
+      <div id="listings" class="cards"></div>
+      <p id="empty" class="muted hidden">No properties yet. Click “+ Add property” to add your first one.</p>
+    </section>
+  </main>
+  <script type="module" src="/src/dashboard.js"></script>
+</body>
+</html>
